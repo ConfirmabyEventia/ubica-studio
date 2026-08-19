@@ -6,6 +6,10 @@ import {
   createClient,
 } from "@/lib/supabase/client";
 import UserMenu from "@/app/ubica/studio/components/UserMenu";
+import {
+  SeatingZoomProvider,
+  useSeatingZoom,
+} from "./SeatingZoomContext";
 
 type Chair = {
   id: string;
@@ -78,7 +82,7 @@ type SeatingStudioProps = {
   initialObjects: SeatingObject[];
 };
 
-export default function SeatingStudio({
+function SeatingStudioContent({
   celebrationId,
   celebrationName,
   venueWidth,
@@ -87,6 +91,8 @@ export default function SeatingStudio({
   initialTables,
   initialObjects,
 }: SeatingStudioProps) {
+  const { zoom, zoomIn, zoomOut, resetZoom } = useSeatingZoom();
+
   const supabase =
     createClient();
 
@@ -552,6 +558,16 @@ export default function SeatingStudio({
     showObjectMenu,
     setShowObjectMenu,
   ] = useState(false);
+
+  const [
+    leftPanelOpen,
+    setLeftPanelOpen,
+  ] = useState(true);
+
+  const [
+    rightPanelOpen,
+    setRightPanelOpen,
+  ] = useState(true);
 
   /*
    * ==========================================
@@ -1496,7 +1512,7 @@ export default function SeatingStudio({
 
           <a
             href={`/ubica/studio/celebrations/${celebrationId}`}
-            className="text-[10px] font-semibold tracking-[0.08em] text-[#788870] hover:underline"
+            className="text-[12px] font-semibold tracking-[0.08em] text-[#788870] hover:underline"
           >
             ← CELEBRACIÓN
           </a>
@@ -1505,7 +1521,7 @@ export default function SeatingStudio({
 
           <div>
 
-            <p className="text-[9px] uppercase tracking-[0.14em] text-[#788870]">
+            <p className="text-[11px] uppercase tracking-[0.14em] text-[#788870]">
               SEATING STUDIO
             </p>
 
@@ -1521,11 +1537,11 @@ export default function SeatingStudio({
 
           <div className="text-right">
 
-            <p className="text-[9px] uppercase tracking-[0.1em] text-[#99958B]">
+            <p className="text-[11px] uppercase tracking-[0.1em] text-[#99958B]">
               ESPACIO
             </p>
 
-            <p className="text-[11px] font-medium text-[#595951]">
+            <p className="text-[13px] font-medium text-[#595951]">
               {venueWidth}{" "}
               m ×{" "}
               {venueHeight}{" "}
@@ -1536,7 +1552,7 @@ export default function SeatingStudio({
 
           <div className="h-7 w-px bg-[#DDD6C9]" />
 
-          <span className="text-[10px] text-[#77756D]">
+          <span className="text-[12px] text-[#77756D]">
             {tables.length}{" "}
             mesas
           </span>
@@ -1550,7 +1566,7 @@ export default function SeatingStudio({
               saving ||
               saved
             }
-            className="rounded-[7px] bg-[#788870] px-4 py-2.5 text-[9px] font-semibold tracking-[0.08em] text-white transition hover:bg-[#697961] disabled:cursor-not-allowed disabled:opacity-50"
+            className="rounded-[7px] bg-[#788870] px-4 py-2.5 text-[11px] font-semibold tracking-[0.08em] text-white transition hover:bg-[#697961] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {saving
               ? "GUARDANDO..."
@@ -1583,7 +1599,7 @@ export default function SeatingStudio({
                   !value
               )
             }
-            className="rounded-[6px] bg-[#788870] px-4 py-2 text-[9px] font-semibold tracking-[0.08em] text-white"
+            className="rounded-[6px] bg-[#788870] px-4 py-2 text-[11px] font-semibold tracking-[0.08em] text-white"
           >
             + MESA
           </button>
@@ -1609,7 +1625,7 @@ export default function SeatingStudio({
                     Mesa circular
                   </p>
 
-                  <p className="text-[10px] text-[#77756D]">
+                  <p className="text-[12px] text-[#77756D]">
                     Ø 1,80 m
                   </p>
 
@@ -1635,7 +1651,7 @@ export default function SeatingStudio({
                     Mesa cuadrada
                   </p>
 
-                  <p className="text-[10px] text-[#77756D]">
+                  <p className="text-[12px] text-[#77756D]">
                     1,80 × 1,80 m
                   </p>
 
@@ -1661,7 +1677,7 @@ export default function SeatingStudio({
                     Mesa rectangular
                   </p>
 
-                  <p className="text-[10px] text-[#77756D]">
+                  <p className="text-[12px] text-[#77756D]">
                     2,40 × 1,00 m
                   </p>
 
@@ -1676,7 +1692,7 @@ export default function SeatingStudio({
 
         <button
           type="button"
-          className="rounded-[6px] border border-[#D8D0C3] px-4 py-2 text-[9px] font-semibold tracking-[0.08em] text-[#687461]"
+          className="rounded-[6px] border border-[#D8D0C3] px-4 py-2 text-[11px] font-semibold tracking-[0.08em] text-[#687461]"
         >
           ELEMENTOS
         </button>
@@ -1685,32 +1701,43 @@ export default function SeatingStudio({
 
         <button
           type="button"
-          className="rounded-[6px] border border-[#D8D0C3] px-3 py-2 text-[9px] text-[#687461]"
+          onClick={zoomOut}
+          disabled={zoom <= 0.5}
+          aria-label="Alejar"
+          className="rounded-[6px] border border-[#D8D0C3] px-3 py-2 text-[11px] text-[#687461] transition hover:bg-[#F3EFE7] disabled:cursor-not-allowed disabled:opacity-40"
         >
           −
         </button>
 
-        <span className="min-w-[45px] text-center text-[9px] text-[#77756D]">
-          100%
-        </span>
+        <button
+          type="button"
+          onClick={resetZoom}
+          aria-label="Restablecer zoom"
+          className="min-w-[55px] rounded-[6px] px-2 py-2 text-center text-[11px] font-medium text-[#77756D] transition hover:bg-[#F3EFE7]"
+        >
+          {Math.round(zoom * 100)}%
+        </button>
 
         <button
           type="button"
-          className="rounded-[6px] border border-[#D8D0C3] px-3 py-2 text-[9px] text-[#687461]"
+          onClick={zoomIn}
+          disabled={zoom >= 2}
+          aria-label="Acercar"
+          className="rounded-[6px] border border-[#D8D0C3] px-3 py-2 text-[11px] text-[#687461] transition hover:bg-[#F3EFE7] disabled:cursor-not-allowed disabled:opacity-40"
         >
           +
         </button>
 
         <div className="ml-auto flex items-center gap-3">
 
-          <span className="text-[9px] text-[#99958B]">
+          <span className="text-[11px] text-[#99958B]">
             CUADRÍCULA{" "}
             {gridSize}{" "}
             m
           </span>
 
           {saveError && (
-            <span className="text-[9px] text-[#9A6658]">
+            <span className="text-[11px] text-[#9A6658]">
               {
                 saveError
               }
@@ -1719,14 +1746,14 @@ export default function SeatingStudio({
 
           <button
             type="button"
-            className="rounded-[6px] border border-[#D8D0C3] px-4 py-2 text-[9px] text-[#687461]"
+            className="rounded-[6px] border border-[#D8D0C3] px-4 py-2 text-[11px] text-[#687461]"
           >
             DESHACER
           </button>
 
           <button
             type="button"
-            className="rounded-[6px] border border-[#D8D0C3] px-4 py-2 text-[9px] text-[#687461]"
+            className="rounded-[6px] border border-[#D8D0C3] px-4 py-2 text-[11px] text-[#687461]"
           >
             REHACER
           </button>
@@ -1737,17 +1764,37 @@ export default function SeatingStudio({
 
       {/* ====================================== */}
       {/* WORKSPACE */}
-      {/* ====================================== */}
 
-      <div className="flex h-[calc(100vh-130px)]">
+      <div className="flex h-[calc(100vh-130px)] min-w-0">
 
         {/* LEFT PANEL */}
 
-        <aside className="w-[220px] shrink-0 border-r border-[#DDD6C9] bg-[#FCFAF5] p-4">
+        <aside
+          className={
+            leftPanelOpen
+              ? "w-[220px] shrink-0 border-r border-[#DDD6C9] bg-[#FCFAF5] p-4 transition-[width] duration-200"
+              : "w-[44px] shrink-0 border-r border-[#DDD6C9] bg-[#FCFAF5] transition-[width] duration-200"
+          }
+        >
 
-          <p className="text-[9px] font-semibold uppercase tracking-[0.14em] text-[#788870]">
-            ELEMENTOS
-          </p>
+          {leftPanelOpen ? (
+            <>
+              <div className="flex items-center justify-between">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#788870]">
+                  ELEMENTOS
+                </p>
+
+                <button
+                  type="button"
+                  onClick={() => setLeftPanelOpen(false)}
+                  aria-label="Colapsar elementos"
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-[#DDD6C9] bg-[#FCFAF5] text-lg leading-none text-[#687461] transition hover:bg-[#F3EFE7]"
+                >
+                  ‹
+                </button>
+              </div>
+
+              <div className="mt-4">
 
           <div className="mt-4 space-y-2">
 
@@ -1763,7 +1810,7 @@ export default function SeatingStudio({
                       !value
                   )
                 }
-                className="flex w-full items-center justify-between rounded-[7px] border border-[#E3DDD2] bg-[#FEFCF8] px-3 py-3 text-left text-[10px] text-[#66665E] transition hover:border-[#B9C1B0] hover:bg-[#F5F1E8]"
+                className="flex w-full items-center justify-between rounded-[7px] border border-[#E3DDD2] bg-[#FEFCF8] px-3 py-3 text-left text-[12px] text-[#66665E] transition hover:border-[#B9C1B0] hover:bg-[#F5F1E8]"
               >
 
                 <span>
@@ -1779,7 +1826,7 @@ export default function SeatingStudio({
               {showObjectMenu && (
                 <div className="absolute left-full top-0 z-50 ml-2 w-52 rounded-xl border border-[#DDD6C9] bg-[#FCFAF5] p-2 shadow-[0_12px_30px_rgba(70,65,55,0.16)]">
 
-                  <p className="px-3 py-2 text-[9px] uppercase tracking-[0.12em] text-[#99958B]">
+                  <p className="px-3 py-2 text-[11px] uppercase tracking-[0.12em] text-[#99958B]">
                     FORMA
                   </p>
 
@@ -1801,7 +1848,7 @@ export default function SeatingStudio({
                         Circular
                       </p>
 
-                      <p className="text-[9px] text-[#99958B]">
+                      <p className="text-[11px] text-[#99958B]">
                         Ø 1,20 m
                       </p>
 
@@ -1827,7 +1874,7 @@ export default function SeatingStudio({
                         Cuadrada
                       </p>
 
-                      <p className="text-[9px] text-[#99958B]">
+                      <p className="text-[11px] text-[#99958B]">
                         1,50 × 1,50 m
                       </p>
 
@@ -1853,7 +1900,7 @@ export default function SeatingStudio({
                         Rectangular
                       </p>
 
-                      <p className="text-[9px] text-[#99958B]">
+                      <p className="text-[11px] text-[#99958B]">
                         2,00 × 0,80 m
                       </p>
 
@@ -1873,7 +1920,7 @@ export default function SeatingStudio({
                   "dance_floor"
                 )
               }
-              className="flex w-full items-center rounded-[7px] border border-[#E3DDD2] bg-[#FEFCF8] px-3 py-3 text-left text-[10px] text-[#66665E] transition hover:border-[#B9C1B0] hover:bg-[#F5F1E8]"
+              className="flex w-full items-center rounded-[7px] border border-[#E3DDD2] bg-[#FEFCF8] px-3 py-3 text-left text-[12px] text-[#66665E] transition hover:border-[#B9C1B0] hover:bg-[#F5F1E8]"
             >
               Pista de baile
             </button>
@@ -1885,7 +1932,7 @@ export default function SeatingStudio({
                   "bar"
                 )
               }
-              className="flex w-full items-center rounded-[7px] border border-[#E3DDD2] bg-[#FEFCF8] px-3 py-3 text-left text-[10px] text-[#66665E] transition hover:border-[#B9C1B0] hover:bg-[#F5F1E8]"
+              className="flex w-full items-center rounded-[7px] border border-[#E3DDD2] bg-[#FEFCF8] px-3 py-3 text-left text-[12px] text-[#66665E] transition hover:border-[#B9C1B0] hover:bg-[#F5F1E8]"
             >
               Bar
             </button>
@@ -1897,7 +1944,7 @@ export default function SeatingStudio({
                   "stage"
                 )
               }
-              className="flex w-full items-center rounded-[7px] border border-[#E3DDD2] bg-[#FEFCF8] px-3 py-3 text-left text-[10px] text-[#66665E] transition hover:border-[#B9C1B0] hover:bg-[#F5F1E8]"
+              className="flex w-full items-center rounded-[7px] border border-[#E3DDD2] bg-[#FEFCF8] px-3 py-3 text-left text-[12px] text-[#66665E] transition hover:border-[#B9C1B0] hover:bg-[#F5F1E8]"
             >
               Escenario
             </button>
@@ -1909,7 +1956,7 @@ export default function SeatingStudio({
                   "entrance"
                 )
               }
-              className="flex w-full items-center rounded-[7px] border border-[#E3DDD2] bg-[#FEFCF8] px-3 py-3 text-left text-[10px] text-[#66665E] transition hover:border-[#B9C1B0] hover:bg-[#F5F1E8]"
+              className="flex w-full items-center rounded-[7px] border border-[#E3DDD2] bg-[#FEFCF8] px-3 py-3 text-left text-[12px] text-[#66665E] transition hover:border-[#B9C1B0] hover:bg-[#F5F1E8]"
             >
               Entrada
             </button>
@@ -1918,23 +1965,38 @@ export default function SeatingStudio({
 
           <div className="mt-8 rounded-[8px] bg-[#F3EFE7] p-4">
 
-            <p className="text-[9px] font-semibold uppercase tracking-[0.12em] text-[#788870]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#788870]">
               ESCALA
             </p>
 
-            <p className="mt-2 text-[11px] text-[#77756D]">
+            <p className="mt-2 text-[13px] text-[#77756D]">
               1 m ={" "}
               {pixelsPerMeter}px
             </p>
 
-            <p className="mt-1 text-[10px] text-[#99958B]">
+            <p className="mt-1 text-[12px] text-[#99958B]">
               Cada cuadrícula ={" "}
               {gridSize} m
             </p>
 
           </div>
+            </div>
+          </>
+          ) : (
+            <div className="flex h-full items-start justify-center pt-3">
+              <button
+                type="button"
+                onClick={() => setLeftPanelOpen(true)}
+                aria-label="Mostrar elementos"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#DDD6C9] bg-[#FCFAF5] text-lg leading-none text-[#687461] transition hover:bg-[#F3EFE7]"
+              >
+                ›
+              </button>
+            </div>
+          )}
 
         </aside>
+
 
         {/* CANVAS */}
 
@@ -1955,6 +2017,7 @@ export default function SeatingStudio({
           pixelsPerMeter={
             pixelsPerMeter
           }
+          zoom={zoom}
           onTablesChange={
             handleTablesChange
           }
@@ -1970,26 +2033,46 @@ export default function SeatingStudio({
           }
         />
 
+
         {/* RIGHT PANEL */}
 
-        <aside className="w-[300px] shrink-0 overflow-y-auto border-l border-[#DDD6C9] bg-[#FCFAF5] p-5">
+        <aside
+          className={
+            rightPanelOpen
+              ? "w-[300px] shrink-0 overflow-y-auto border-l border-[#DDD6C9] bg-[#FCFAF5] p-5 transition-[width] duration-200"
+              : "w-[44px] shrink-0 border-l border-[#DDD6C9] bg-[#FCFAF5] transition-[width] duration-200"
+          }
+        >
 
-          <p className="text-[9px] font-semibold uppercase tracking-[0.14em] text-[#788870]">
-            PROPIEDADES
-          </p>
+          {rightPanelOpen ? (
+            <>
+              <div className="flex items-center justify-between">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#788870]">
+                  PROPIEDADES
+                </p>
+
+                <button
+                  type="button"
+                  onClick={() => setRightPanelOpen(false)}
+                  aria-label="Colapsar propiedades"
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-[#DDD6C9] bg-[#FCFAF5] text-lg leading-none text-[#687461] transition hover:bg-[#F3EFE7]"
+                >
+                  ›
+                </button>
+              </div>
 
           {/* MESA SELECCIONADA */}
 
           {selectedTable && (
             <div className="mt-6 rounded-[8px] border border-[#E3DDD2] bg-[#FEFCF8] p-4">
 
-              <p className="text-[9px] uppercase tracking-[0.12em] text-[#99958B]">
+              <p className="text-[11px] uppercase tracking-[0.12em] text-[#99958B]">
                 MESA
               </p>
 
               {/* NOMBRE */}
 
-              <label className="mt-4 block text-[8px] uppercase tracking-[0.1em] text-[#99958B]">
+              <label className="mt-4 block text-[10px] uppercase tracking-[0.1em] text-[#99958B]">
                 NOMBRE
               </label>
 
@@ -2015,7 +2098,7 @@ export default function SeatingStudio({
 
               {/* FORMA */}
 
-              <label className="mt-3 block text-[8px] uppercase tracking-[0.1em] text-[#99958B]">
+              <label className="mt-3 block text-[10px] uppercase tracking-[0.1em] text-[#99958B]">
                 FORMA
               </label>
 
@@ -2074,7 +2157,7 @@ export default function SeatingStudio({
 
                 <div>
 
-                  <label className="text-[8px] uppercase tracking-[0.1em] text-[#99958B]">
+                  <label className="text-[10px] uppercase tracking-[0.1em] text-[#99958B]">
                     CAPACIDAD
                   </label>
 
@@ -2106,7 +2189,7 @@ export default function SeatingStudio({
 
                 <div>
 
-                  <label className="text-[8px] uppercase tracking-[0.1em] text-[#99958B]">
+                  <label className="text-[10px] uppercase tracking-[0.1em] text-[#99958B]">
                     SILLAS
                   </label>
 
@@ -2143,7 +2226,7 @@ export default function SeatingStudio({
               "round" ? (
                 <div className="mt-3">
 
-                  <label className="text-[8px] uppercase tracking-[0.1em] text-[#99958B]">
+                  <label className="text-[10px] uppercase tracking-[0.1em] text-[#99958B]">
                     DIÁMETRO · M
                   </label>
 
@@ -2183,7 +2266,7 @@ export default function SeatingStudio({
 
                   <div>
 
-                    <label className="text-[8px] uppercase tracking-[0.1em] text-[#99958B]">
+                    <label className="text-[10px] uppercase tracking-[0.1em] text-[#99958B]">
                       ANCHO · M
                     </label>
 
@@ -2217,7 +2300,7 @@ export default function SeatingStudio({
 
                   <div>
 
-                    <label className="text-[8px] uppercase tracking-[0.1em] text-[#99958B]">
+                    <label className="text-[10px] uppercase tracking-[0.1em] text-[#99958B]">
                       FONDO · M
                     </label>
 
@@ -2256,11 +2339,11 @@ export default function SeatingStudio({
 
               <div className="mt-4 rounded bg-[#F3EFE7] p-3">
 
-                <p className="text-[8px] uppercase tracking-[0.1em] text-[#99958B]">
+                <p className="text-[10px] uppercase tracking-[0.1em] text-[#99958B]">
                   POSICIÓN
                 </p>
 
-                <p className="mt-1 text-[10px] text-[#77756D]">
+                <p className="mt-1 text-[12px] text-[#77756D]">
                   X{" "}
                   {Number(
                     selectedTable.x_m
@@ -2270,7 +2353,7 @@ export default function SeatingStudio({
                   m
                 </p>
 
-                <p className="mt-1 text-[10px] text-[#77756D]">
+                <p className="mt-1 text-[12px] text-[#77756D]">
                   Y{" "}
                   {Number(
                     selectedTable.y_m
@@ -2286,7 +2369,7 @@ export default function SeatingStudio({
                 <button
                   type="button"
                   onClick={rotateSelected}
-                  className="mt-4 flex w-full items-center justify-center gap-2 rounded-[7px] border border-[#D8D0C3] bg-[#FCFAF5] px-3 py-2.5 text-[9px] font-semibold tracking-[0.08em] text-[#687461] transition hover:bg-[#F3EFE7]"
+                  className="mt-4 flex w-full items-center justify-center gap-2 rounded-[7px] border border-[#D8D0C3] bg-[#FCFAF5] px-3 py-2.5 text-[11px] font-semibold tracking-[0.08em] text-[#687461] transition hover:bg-[#F3EFE7]"
                 >
                   ↻ ROTAR 90°
                 </button>
@@ -2296,11 +2379,11 @@ export default function SeatingStudio({
 
               <div className="mt-4 rounded bg-[#F3EFE7] p-3">
 
-                <p className="text-[8px] uppercase tracking-[0.1em] text-[#788870]">
+                <p className="text-[10px] uppercase tracking-[0.1em] text-[#788870]">
                   SILLAS
                 </p>
 
-                <p className="mt-1 text-[10px] text-[#77756D]">
+                <p className="mt-1 text-[12px] text-[#77756D]">
                   {
                     selectedTable
                       .chairs
@@ -2310,7 +2393,7 @@ export default function SeatingStudio({
                   sillas configuradas
                 </p>
 
-                <p className="mt-2 text-[9px] leading-4 text-[#99958B]">
+                <p className="mt-2 text-[11px] leading-4 text-[#99958B]">
                   Puedes arrastrar cada silla directamente sobre el plano.
                 </p>
 
@@ -2324,11 +2407,11 @@ export default function SeatingStudio({
           {selectedObject && (
             <div className="mt-6 rounded-[8px] border border-[#E3DDD2] bg-[#FEFCF8] p-4">
 
-              <p className="text-[9px] uppercase tracking-[0.12em] text-[#99958B]">
+              <p className="text-[11px] uppercase tracking-[0.12em] text-[#99958B]">
                 ELEMENTO
               </p>
 
-              <label className="mt-4 block text-[8px] uppercase tracking-[0.1em] text-[#99958B]">
+              <label className="mt-4 block text-[10px] uppercase tracking-[0.1em] text-[#99958B]">
                 NOMBRE
               </label>
 
@@ -2352,7 +2435,7 @@ export default function SeatingStudio({
                 className="mt-1 w-full rounded border border-[#E3DDD2] bg-[#FCFAF5] px-2 py-1.5 text-xs text-[#45453F] outline-none"
               />
 
-              <label className="mt-3 block text-[8px] uppercase tracking-[0.1em] text-[#99958B]">
+              <label className="mt-3 block text-[10px] uppercase tracking-[0.1em] text-[#99958B]">
                 FORMA
               </label>
 
@@ -2390,7 +2473,7 @@ export default function SeatingStudio({
               "round" ? (
                 <div className="mt-3">
 
-                  <label className="text-[8px] uppercase tracking-[0.1em] text-[#99958B]">
+                  <label className="text-[10px] uppercase tracking-[0.1em] text-[#99958B]">
                     DIÁMETRO · M
                   </label>
 
@@ -2425,7 +2508,7 @@ export default function SeatingStudio({
                 <div className="mt-3 grid grid-cols-2 gap-2">
 
                   <div>
-                    <label className="text-[8px] uppercase tracking-[0.1em] text-[#99958B]">
+                    <label className="text-[10px] uppercase tracking-[0.1em] text-[#99958B]">
                       ANCHO · M
                     </label>
 
@@ -2453,7 +2536,7 @@ export default function SeatingStudio({
                   </div>
 
                   <div>
-                    <label className="text-[8px] uppercase tracking-[0.1em] text-[#99958B]">
+                    <label className="text-[10px] uppercase tracking-[0.1em] text-[#99958B]">
                       FONDO · M
                     </label>
 
@@ -2487,7 +2570,7 @@ export default function SeatingStudio({
                 <button
                   type="button"
                   onClick={rotateSelected}
-                  className="mt-4 flex w-full items-center justify-center gap-2 rounded-[7px] border border-[#D8D0C3] bg-[#FCFAF5] px-3 py-2.5 text-[9px] font-semibold tracking-[0.08em] text-[#687461] transition hover:bg-[#F3EFE7]"
+                  className="mt-4 flex w-full items-center justify-center gap-2 rounded-[7px] border border-[#D8D0C3] bg-[#FCFAF5] px-3 py-2.5 text-[11px] font-semibold tracking-[0.08em] text-[#687461] transition hover:bg-[#F3EFE7]"
                 >
                   ↻ ROTAR 90°
                 </button>
@@ -2495,11 +2578,11 @@ export default function SeatingStudio({
 
               <div className="mt-3 rounded bg-[#F3EFE7] p-3">
 
-                <p className="text-[9px] text-[#77756D]">
+                <p className="text-[11px] text-[#77756D]">
                   Posición
                 </p>
 
-                <p className="mt-1 text-[9px] text-[#99958B]">
+                <p className="mt-1 text-[11px] text-[#99958B]">
                   X{" "}
                   {Number(
                     selectedObject.x_m
@@ -2520,9 +2603,31 @@ export default function SeatingStudio({
             </div>
           )}
 
+          </>
+          ) : (
+            <div className="flex h-full items-start justify-center pt-3">
+              <button
+                type="button"
+                onClick={() => setRightPanelOpen(true)}
+                aria-label="Mostrar propiedades"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#DDD6C9] bg-[#FCFAF5] text-lg leading-none text-[#687461] transition hover:bg-[#F3EFE7]"
+              >
+                ‹
+              </button>
+            </div>
+          )}
+
         </aside>
 
       </div>
     </>
+  );
+}
+
+export default function SeatingStudio(props: SeatingStudioProps) {
+  return (
+    <SeatingZoomProvider>
+      <SeatingStudioContent {...props} />
+    </SeatingZoomProvider>
   );
 }

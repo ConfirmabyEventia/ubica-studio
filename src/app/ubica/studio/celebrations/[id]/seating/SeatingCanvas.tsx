@@ -46,6 +46,7 @@ type SeatingCanvasProps = {
   venueHeight: number;
   gridSize: number;
   pixelsPerMeter: number;
+  zoom: number;
   onTablesChange?: (tables: Table[]) => void;
   onObjectsChange?: (objects: SeatingObject[]) => void;
   onSelectionChange?: (
@@ -82,6 +83,7 @@ export default function SeatingCanvas({
   venueHeight,
   gridSize,
   pixelsPerMeter,
+  zoom,
   onTablesChange,
   onObjectsChange,
   onSelectionChange,
@@ -103,15 +105,16 @@ export default function SeatingCanvas({
   const canvasRef = useRef<HTMLDivElement>(null);
 
   const chairGap = 0.3;
+  const scaledPixelsPerMeter = pixelsPerMeter * zoom;
 
   const canvasWidth =
-    venueWidth * pixelsPerMeter;
+    venueWidth * scaledPixelsPerMeter;
 
   const canvasHeight =
-    venueHeight * pixelsPerMeter;
+    venueHeight * scaledPixelsPerMeter;
 
   const gridPixels =
-    gridSize * pixelsPerMeter;
+    gridSize * scaledPixelsPerMeter;
 
   function selectItem(
     id: string,
@@ -283,11 +286,11 @@ export default function SeatingCanvas({
     function handlePointerMove(moveEvent: PointerEvent) {
       const deltaX =
         (moveEvent.clientX - startPointerX) /
-        pixelsPerMeter;
+        scaledPixelsPerMeter;
 
       const deltaY =
         (moveEvent.clientY - startPointerY) /
-        pixelsPerMeter;
+        scaledPixelsPerMeter;
 
       let newX = snapToGrid(startX + deltaX);
       let newY = snapToGrid(startY + deltaY);
@@ -362,11 +365,11 @@ export default function SeatingCanvas({
     function handlePointerMove(moveEvent: PointerEvent) {
       const deltaX =
         (moveEvent.clientX - startPointerX) /
-        pixelsPerMeter;
+        scaledPixelsPerMeter;
 
       const deltaY =
         (moveEvent.clientY - startPointerY) /
-        pixelsPerMeter;
+        scaledPixelsPerMeter;
 
       const normalized = normalizeChairPosition(
         table,
@@ -481,10 +484,10 @@ export default function SeatingCanvas({
             table.rotation
           );
 
-          const widthPx = widthM * pixelsPerMeter;
-          const heightPx = heightM * pixelsPerMeter;
-          const xPx = Number(table.x_m) * pixelsPerMeter;
-          const yPx = Number(table.y_m) * pixelsPerMeter;
+          const widthPx = widthM * scaledPixelsPerMeter;
+          const heightPx = heightM * scaledPixelsPerMeter;
+          const xPx = Number(table.x_m) * scaledPixelsPerMeter;
+          const yPx = Number(table.y_m) * scaledPixelsPerMeter;
 
           const isSelected =
             selectedType === "table" &&
@@ -579,10 +582,10 @@ export default function SeatingCanvas({
                 style={{
                   left:
                     (tableX + rotated.x) *
-                    pixelsPerMeter,
+                    scaledPixelsPerMeter,
                   top:
                     (tableY + rotated.y) *
-                    pixelsPerMeter,
+                    scaledPixelsPerMeter,
                   transform:
                     `translate(-50%, -50%) rotate(${tableRotation + chairRotation}deg)`,
                 }}
@@ -604,10 +607,10 @@ export default function SeatingCanvas({
             object.rotation
           );
 
-          const widthPx = widthM * pixelsPerMeter;
-          const heightPx = heightM * pixelsPerMeter;
-          const xPx = Number(object.x_m) * pixelsPerMeter;
-          const yPx = Number(object.y_m) * pixelsPerMeter;
+          const widthPx = widthM * scaledPixelsPerMeter;
+          const heightPx = heightM * scaledPixelsPerMeter;
+          const xPx = Number(object.x_m) * scaledPixelsPerMeter;
+          const yPx = Number(object.y_m) * scaledPixelsPerMeter;
 
           const isSelected =
             selectedType === "object" &&
