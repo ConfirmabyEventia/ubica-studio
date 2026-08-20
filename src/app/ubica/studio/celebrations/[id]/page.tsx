@@ -550,13 +550,13 @@ export default async function CelebrationPage({
    */
 
   return (
-    <main className="min-h-screen bg-[#F7F4EC] text-[#45453F]">
+    <main className="min-h-screen bg-[#FAF9F6] text-[#35342F]">
 
       {/* ====================================== */}
       {/* HEADER */}
       {/* ====================================== */}
 
-      <header className="border-b border-[#E2DBCE] bg-[#FCFAF5]">
+      <header className="border-b border-[#E9E7E2] bg-[#FFFFFF]">
 
         <div className="mx-auto max-w-[1200px] px-8 py-7">
 
@@ -564,12 +564,12 @@ export default async function CelebrationPage({
 
             <div>
 
-              <div className="font-serif text-xl tracking-[0.04em] text-[#687461]">
+              <div className="font-serif text-xl tracking-[0.04em] text-[#788870]">
                 UBICA
               </div>
 
-              <p className="mt-0.5 text-[9px] uppercase tracking-[0.13em] text-[#99958B]">
-                by EVENSSÉ
+              <p className="mt-0.5 text-[9px] uppercase tracking-[0.13em] text-[#8D8C86]">
+                Studio
               </p>
 
               {/* BREADCRUMB */}
@@ -583,19 +583,19 @@ export default async function CelebrationPage({
                   ← MIS CELEBRACIONES
                 </Link>
 
-                <span className="text-[#B2ACA2]">
+                <span className="text-[#B8B7B1]">
                   /
                 </span>
 
-                <span className="text-[#99958B]">
+                <span className="text-[#8D8C86]">
                   {celebration.name}
                 </span>
 
-                <span className="text-[#B2ACA2]">
+                <span className="text-[#B8B7B1]">
                   /
                 </span>
 
-                <span className="text-[#99958B]">
+                <span className="text-[#8D8C86]">
                   INVITADOS
                 </span>
 
@@ -607,7 +607,7 @@ export default async function CelebrationPage({
 
               <div className="text-right">
 
-                <h1 className="font-serif text-3xl leading-none text-[#45453F]">
+                <h1 className="font-serif text-3xl leading-none text-[#35342F]">
                   {celebration.name}
                 </h1>
 
@@ -619,7 +619,7 @@ export default async function CelebrationPage({
 
               </div>
 
-              <div className="flex h-11 w-11 items-center justify-center rounded-full border border-[#D2C5A4] bg-[#F0EAF7] text-xs font-serif text-[#8B80A8]">
+              <div className="flex h-11 w-11 items-center justify-center rounded-full border border-[#C9D2C5] bg-[#EEF1EC] text-xs font-serif text-[#8B80A8]">
                 {getInitials(
                   celebration.name
                 )}
@@ -635,11 +635,11 @@ export default async function CelebrationPage({
 
           {/* TABS */}
 
-          <div className="mt-7 flex items-center gap-7 border-b border-[#E3DDD2]">
+          <div className="mt-7 flex items-center gap-7 border-b border-[#E8E6E0]">
 
             <Link
               href={`/ubica/studio/celebrations/${id}/seating`}
-              className="border-b-2 border-transparent pb-2 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#99958B] transition hover:text-[#788870]"
+              className="border-b-2 border-transparent pb-2 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#8D8C86] transition hover:text-[#788870]"
             >
               SEATING
             </Link>
@@ -648,7 +648,7 @@ export default async function CelebrationPage({
               INVITADOS
             </span>
 
-            <span className="border-b-2 border-transparent pb-2 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#B2ACA2]">
+            <span className="border-b-2 border-transparent pb-2 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#B8B7B1]">
               REPORTES
             </span>
 
@@ -668,20 +668,19 @@ export default async function CelebrationPage({
 
         <div className="mb-7">
 
-          <h2 className="font-serif text-5xl leading-none text-[#45453F]">
-            INVITADOS
+          <h2 className="font-serif text-[42px] leading-[1.08] tracking-[-0.025em] text-[#35342F]">
+            Invitados
           </h2>
 
-          <p className="mt-2 text-sm text-[#77756D]">
-            Gestiona y consulta las
-            personas de tu celebración.
+          <p className="mt-3 text-[15px] leading-6 text-[#777670]">
+            Gestiona y consulta las personas de tu celebración.
           </p>
 
         </div>
 
         {/* MÉTRICAS */}
 
-        <div className="grid grid-cols-4 gap-3">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
 
           <MetricCard
             value={
@@ -718,7 +717,7 @@ export default async function CelebrationPage({
 
         {/* BÚSQUEDA */}
 
-        <div className="mt-4 rounded-[10px] border border-[#E3DDD2] bg-[#FCFAF5] p-3">
+        <div className="mt-4 rounded-[16px] border border-[#E8E6E0] bg-[#FFFFFF] p-4 shadow-[0_8px_24px_rgba(60,56,48,0.025)]">
 
           <form
             method="get"
@@ -732,7 +731,7 @@ export default async function CelebrationPage({
                 search
               }
               placeholder="Buscar invitado..."
-              className="h-9 flex-1 rounded-[7px] border border-[#E0D9CE] bg-[#FEFCF8] px-3 text-[12px] text-[#45453F] outline-none placeholder:text-[#B0AAA1]"
+              className="h-9 flex-1 rounded-[7px] border border-[#E5E3DD] bg-[#FFFFFF] px-3 text-[12px] text-[#35342F] outline-none placeholder:text-[#B0AAA1]"
             />
 
             <input
@@ -752,7 +751,7 @@ export default async function CelebrationPage({
 
           </form>
 
-          <div className="mt-3 flex items-center gap-2">
+          <div className="mt-3 flex flex-wrap items-center gap-2">
 
             <FilterLink
               href={`/ubica/studio/celebrations/${id}?filter=todos`}
@@ -810,13 +809,13 @@ export default async function CelebrationPage({
 
         {/* LISTADO + DETALLE */}
 
-        <div className="mt-4 grid grid-cols-[1fr_250px] gap-4">
+        <div className="mt-4 grid gap-4 xl:grid-cols-[1fr_280px]">
 
           {/* LISTADO */}
 
-          <div className="overflow-hidden rounded-[10px] border border-[#E3DDD2] bg-[#FCFAF5]">
+          <div className="overflow-hidden rounded-[16px] border border-[#E8E6E0] bg-[#FFFFFF]">
 
-            <div className="grid grid-cols-[1.2fr_0.8fr_1.2fr_0.8fr_0.9fr_0.8fr] border-b border-[#E5DED2] bg-[#F5F1E8] px-4 py-3 text-[9px] font-semibold uppercase tracking-[0.08em] text-[#99958B]">
+            <div className="grid grid-cols-[1.2fr_0.8fr_1.2fr_0.8fr_0.9fr_0.8fr] border-b border-[#ECEAE5] bg-[#FAF9F6] px-4 py-3 text-[9px] font-semibold uppercase tracking-[0.08em] text-[#8D8C86]">
 
               <span>
                 NOMBRE
@@ -854,7 +853,7 @@ export default async function CelebrationPage({
             {!guestsError &&
               filteredGuests.length ===
                 0 && (
-                <div className="p-10 text-center text-xs text-[#99958B]">
+                <div className="p-10 text-center text-xs text-[#8D8C86]">
                   No encontramos
                   invitados con esos
                   criterios.
@@ -917,7 +916,7 @@ export default async function CelebrationPage({
                       href={
                         href
                       }
-                      className={`grid grid-cols-[1.2fr_0.8fr_1.2fr_0.8fr_0.9fr_0.8fr] items-center border-b border-[#EEE8DE] px-4 py-3 text-[11px] transition last:border-b-0 hover:bg-[#F8F5EF] ${
+                      className={`grid grid-cols-[1.2fr_0.8fr_1.2fr_0.8fr_0.9fr_0.8fr] items-center border-b border-[#EFEDE8] px-4 py-3 text-[11px] transition last:border-b-0 hover:bg-[#F7F8F5] ${
                         selectedGuest &&
                         asString(
                           selectedGuest.id
@@ -925,20 +924,20 @@ export default async function CelebrationPage({
                           asString(
                             guest.id
                           )
-                          ? "bg-[#F7F3EA]"
+                          ? "bg-[#F3F6F1]"
                           : ""
                       }`}
                     >
 
-                      <span className="font-medium text-[#45453F]">
+                      <span className="font-medium text-[#35342F]">
                         {name}
                       </span>
 
-                      <span className="text-[#77756D]">
+                      <span className="text-[#777670]">
                         {type}
                       </span>
 
-                      <span className="text-[#77756D]">
+                      <span className="text-[#777670]">
                         {invitation}
                       </span>
 
@@ -946,7 +945,7 @@ export default async function CelebrationPage({
                         className={
                           located
                             ? "font-medium text-[#788870]"
-                            : "text-[#99958B]"
+                            : "text-[#8D8C86]"
                         }
                       >
                         {table}
@@ -965,7 +964,7 @@ export default async function CelebrationPage({
                           : "Pendiente"}
                       </span>
 
-                      <span className="truncate text-[#99958B]">
+                      <span className="truncate text-[#8D8C86]">
                         {observation}
                       </span>
 
@@ -978,12 +977,12 @@ export default async function CelebrationPage({
 
           {/* DETALLE */}
 
-          <aside className="rounded-[10px] border border-[#E3DDD2] bg-[#FCFAF5] p-5">
+          <aside className="rounded-[16px] border border-[#E8E6E0] bg-[#FFFFFF] p-5">
 
             {selectedGuest ? (
               <>
 
-                <p className="font-serif text-xl text-[#45453F]">
+                <p className="font-serif text-xl text-[#35342F]">
                   {getGuestName(
                     selectedGuest
                   )}
@@ -1027,9 +1026,9 @@ export default async function CelebrationPage({
                   )}
                 />
 
-                <div className="mt-6 border-t border-[#E5DED2] pt-4">
+                <div className="mt-6 border-t border-[#ECEAE5] pt-4">
 
-                  <p className="text-[9px] uppercase tracking-[0.1em] text-[#99958B]">
+                  <p className="text-[9px] uppercase tracking-[0.1em] text-[#8D8C86]">
                     ACCIONES
                   </p>
 
@@ -1044,7 +1043,7 @@ export default async function CelebrationPage({
 
               </>
             ) : (
-              <p className="text-xs text-[#99958B]">
+              <p className="text-xs text-[#8D8C86]">
                 Selecciona un invitado.
               </p>
             )}
@@ -1082,10 +1081,10 @@ function MetricCard({
         : accent ===
             "lavender"
           ? "text-[#8B80A8]"
-          : "text-[#45453F]";
+          : "text-[#35342F]";
 
   return (
-    <div className="rounded-[9px] border border-[#E3DDD2] bg-[#FCFAF5] px-4 py-4">
+    <div className="rounded-[16px] border border-[#E8E6E0] bg-[#FFFFFF] px-5 py-5 shadow-[0_8px_24px_rgba(60,56,48,0.03)]">
 
       <p
         className={`font-serif text-2xl ${accentClass}`}
@@ -1093,7 +1092,7 @@ function MetricCard({
         {value}
       </p>
 
-      <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-[#99958B]">
+      <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-[#8D8C86]">
         {label}
       </p>
 
@@ -1116,7 +1115,7 @@ function FilterLink({
       className={`rounded-full px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.06em] ${
         active
           ? "bg-[#788870] text-white"
-          : "bg-transparent text-[#77756D] hover:bg-[#F1ECE3]"
+          : "bg-transparent text-[#777670] hover:bg-[#F0F3EE]"
       }`}
     >
       {children}
@@ -1134,7 +1133,7 @@ function Detail({
   return (
     <div className="mt-5">
 
-      <p className="text-[9px] font-semibold uppercase tracking-[0.1em] text-[#99958B]">
+      <p className="text-[9px] font-semibold uppercase tracking-[0.1em] text-[#8D8C86]">
         {label}
       </p>
 

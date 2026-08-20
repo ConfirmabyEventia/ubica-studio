@@ -13,6 +13,8 @@ export default function NewCelebrationPage() {
   const [venue, setVenue] = useState("");
   const [city, setCity] = useState("");
 
+  const [clientEmail, setClientEmail] = useState("");
+
   const [venueWidth, setVenueWidth] = useState("");
   const [venueHeight, setVenueHeight] = useState("");
 
@@ -43,7 +45,18 @@ export default function NewCelebrationPage() {
       return;
     }
 
-    const { data: profile, error: profileError } = await supabase
+    const normalizedEmail = clientEmail.trim().toLowerCase();
+
+    if (!normalizedEmail) {
+      setError("Ingresa el correo de acceso de los novios.");
+      setLoading(false);
+      return;
+    }
+
+    const {
+      data: profile,
+      error: profileError,
+    } = await supabase
       .from("profiles")
       .select("id")
       .eq("id", user.id)
@@ -55,30 +68,80 @@ export default function NewCelebrationPage() {
       return;
     }
 
-    const { data: celebration, error: celebrationError } =
-      await supabase
-        .from("celebrations")
-        .insert({
-          profile_id: profile.id,
-          name,
-          event_date: eventDate || null,
-          venue: venue || null,
-          city: city || null,
-          venue_width: width,
-          venue_height: height,
-          grid_size: 0.5,
-        })
-        .select()
-        .single();
+    // Crear/invitar la cuenta de los novios
+    const inviteResponse = await fetch(
+      "/api/ubica/invite-client",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email: normalizedEmail,
+        }),
+      }
+    );
 
-    if (celebrationError) {
-      console.error(celebrationError);
-      setError("No pudimos crear la celebración.");
+    const inviteResult = await inviteResponse.json();
+
+    if (!inviteResponse.ok) {
+      console.error(inviteResult);
+
+      setError(
+        inviteResult.error ||
+          "No pudimos crear la cuenta de los novios."
+      );
+
       setLoading(false);
       return;
     }
 
-    router.push(`/ubica/studio/celebrations/${celebration.id}`);
+    const clientProfileId = inviteResult.profileId;
+
+    if (!clientProfileId) {
+      setError(
+        "No pudimos obtener el perfil de los novios."
+      );
+
+      setLoading(false);
+      return;
+    }
+
+    // Crear celebración
+    const {
+      data: celebration,
+      error: celebrationError,
+    } = await supabase
+      .from("celebrations")
+      .insert({
+        profile_id: profile.id,
+        client_profile_id: clientProfileId,
+        name,
+        event_date: eventDate || null,
+        venue: venue || null,
+        city: city || null,
+        venue_width: width,
+        venue_height: height,
+        grid_size: 0.5,
+      })
+      .select()
+      .single();
+
+    if (celebrationError) {
+      console.error(celebrationError);
+
+      setError(
+        "La cuenta de los novios fue creada, pero no pudimos crear la celebración."
+      );
+
+      setLoading(false);
+      return;
+    }
+
+    router.push(
+      `/ubica/studio/celebrations/${celebration.id}`
+    );
+
     router.refresh();
   }
 
@@ -128,10 +191,39 @@ export default function NewCelebrationPage() {
                 type="text"
                 placeholder="Ej. María & Juan"
                 value={name}
-                onChange={(event) => setName(event.target.value)}
+                onChange={(event) =>
+                  setName(event.target.value)
+                }
                 required
                 className="h-12 w-full rounded-[7px] border border-[#E4DED3] bg-[#FEFCF8] px-4 text-sm text-[#45453F] outline-none focus:border-[#7B896F] focus:ring-1 focus:ring-[#7B896F]"
               />
+            </div>
+
+            {/* Correo de los novios */}
+            <div>
+              <label
+                htmlFor="clientEmail"
+                className="mb-2 block text-[9px] font-semibold uppercase tracking-[0.12em] text-[#66665E]"
+              >
+                Correo de acceso de los novios
+              </label>
+
+              <input
+                id="clientEmail"
+                type="email"
+                placeholder="Ej. maria.juan@email.com"
+                value={clientEmail}
+                onChange={(event) =>
+                  setClientEmail(event.target.value)
+                }
+                required
+                className="h-12 w-full rounded-[7px] border border-[#E4DED3] bg-[#FEFCF8] px-4 text-sm text-[#45453F] outline-none focus:border-[#7B896F] focus:ring-1 focus:ring-[#7B896F]"
+              />
+
+              <p className="mt-2 text-[10px] leading-4 text-[#77756D]">
+                Los novios recibirán una invitación para crear
+                su contraseña y acceder a su celebración.
+              </p>
             </div>
 
             {/* Fecha */}
@@ -147,7 +239,9 @@ export default function NewCelebrationPage() {
                 id="eventDate"
                 type="date"
                 value={eventDate}
-                onChange={(event) => setEventDate(event.target.value)}
+                onChange={(event) =>
+                  setEventDate(event.target.value)
+                }
                 className="h-12 w-full rounded-[7px] border border-[#E4DED3] bg-[#FEFCF8] px-4 text-sm text-[#45453F] outline-none focus:border-[#7B896F] focus:ring-1 focus:ring-[#7B896F]"
               />
             </div>
@@ -166,7 +260,9 @@ export default function NewCelebrationPage() {
                 type="text"
                 placeholder="Ej. Hotel Las Palmas"
                 value={venue}
-                onChange={(event) => setVenue(event.target.value)}
+                onChange={(event) =>
+                  setVenue(event.target.value)
+                }
                 className="h-12 w-full rounded-[7px] border border-[#E4DED3] bg-[#FEFCF8] px-4 text-sm text-[#45453F] outline-none focus:border-[#7B896F] focus:ring-1 focus:ring-[#7B896F]"
               />
             </div>
@@ -185,7 +281,9 @@ export default function NewCelebrationPage() {
                 type="text"
                 placeholder="Ej. Medellín"
                 value={city}
-                onChange={(event) => setCity(event.target.value)}
+                onChange={(event) =>
+                  setCity(event.target.value)
+                }
                 className="h-12 w-full rounded-[7px] border border-[#E4DED3] bg-[#FEFCF8] px-4 text-sm text-[#45453F] outline-none focus:border-[#7B896F] focus:ring-1 focus:ring-[#7B896F]"
               />
             </div>
@@ -197,8 +295,8 @@ export default function NewCelebrationPage() {
               </p>
 
               <p className="mt-2 text-xs leading-5 text-[#77756D]">
-                Ingresa las medidas reales del salón o espacio donde se
-                realizará la celebración.
+                Ingresa las medidas reales del salón o espacio
+                donde se realizará la celebración.
               </p>
 
               <div className="mt-4 grid grid-cols-2 gap-4">
@@ -253,8 +351,9 @@ export default function NewCelebrationPage() {
               </div>
 
               <div className="mt-4 rounded-[7px] bg-[#F3EFE7] px-4 py-3 text-[10px] leading-4 text-[#77756D]">
-                La cuadrícula inicial será de <strong>0,5 m × 0,5 m</strong>.
-                Más adelante podrás ajustar la visualización del plano.
+                La cuadrícula inicial será de{" "}
+                <strong>0,5 m × 0,5 m</strong>. Más adelante
+                podrás ajustar la visualización del plano.
               </div>
             </div>
 
@@ -269,8 +368,11 @@ export default function NewCelebrationPage() {
               disabled={loading}
               className="h-12 w-full rounded-[7px] bg-[#788870] text-[10px] font-semibold tracking-[0.08em] text-white transition hover:bg-[#697961] disabled:cursor-not-allowed disabled:opacity-60"
             >
-              {loading ? "CREANDO..." : "CREAR CELEBRACIÓN"}
+              {loading
+                ? "CREANDO CELEBRACIÓN..."
+                : "CREAR CELEBRACIÓN"}
             </button>
+
           </div>
         </form>
       </div>

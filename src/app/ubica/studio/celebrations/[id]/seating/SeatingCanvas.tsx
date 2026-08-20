@@ -440,22 +440,22 @@ export default function SeatingCanvas({
     selectedTable ?? selectedObject;
 
   return (
-    <section className="relative flex-1 overflow-auto bg-[#E8E2D7]">
+    <section className="relative flex-1 overflow-auto bg-[#F3F2ED]">
       <div
         ref={canvasRef}
-        className="absolute left-12 top-12 border-2 border-[#A9A397] bg-[#F7F4EC] shadow-[0_12px_35px_rgba(70,65,55,0.12)]"
+        className="absolute left-12 top-12 border-2 border-[#D7D9D1] bg-[#FBFAF7] shadow-[0_12px_35px_rgba(90,100,85,0.08)]"
         style={{
           width: canvasWidth,
           height: canvasHeight,
           backgroundImage: `
             linear-gradient(
               to right,
-              rgba(150,145,135,0.22) 1px,
+              rgba(120,132,116,0.16) 1px,
               transparent 1px
             ),
             linear-gradient(
               to bottom,
-              rgba(150,145,135,0.22) 1px,
+              rgba(120,132,116,0.16) 1px,
               transparent 1px
             )
           `,
@@ -505,10 +505,10 @@ export default function SeatingCanvas({
                   "table"
                 )
               }
-              className={`absolute z-10 flex cursor-grab touch-none select-none items-center justify-center bg-[#F9F6EF] shadow-[0_8px_20px_rgba(70,65,55,0.10)] active:cursor-grabbing ${
+              className={`absolute z-10 flex cursor-grab touch-none select-none items-center justify-center bg-[#FCFBF8] shadow-[0_8px_20px_rgba(90,100,85,0.08)] active:cursor-grabbing ${
                 isSelected
                   ? "border-[5px] border-[#788870] ring-2 ring-[#788870]/20"
-                  : "border-[5px] border-[#A9B3A0]"
+                  : "border-[5px] border-[#AEB9A6]"
               }`}
               style={{
                 left: xPx,
@@ -578,7 +578,7 @@ export default function SeatingCanvas({
                     chair
                   )
                 }
-                className="absolute z-20 h-[18px] w-[24px] cursor-grab touch-none select-none rounded-[5px] border border-[#B8B1A4] bg-[#E7E2D8] shadow-[0_3px_8px_rgba(70,65,55,0.10)] active:cursor-grabbing"
+                className="absolute z-20 h-[18px] w-[24px] cursor-grab touch-none select-none rounded-[5px] border border-[#C3C8BE] bg-[#EEF0EA] shadow-[0_3px_8px_rgba(90,100,85,0.08)] active:cursor-grabbing"
                 style={{
                   left:
                     (tableX + rotated.x) *
@@ -628,10 +628,10 @@ export default function SeatingCanvas({
                   "object"
                 )
               }
-              className={`absolute z-30 flex cursor-grab touch-none select-none items-center justify-center bg-[#E9E1D5] shadow-[0_8px_20px_rgba(70,65,55,0.12)] active:cursor-grabbing ${
+              className={`absolute z-30 flex cursor-grab touch-none select-none items-center justify-center bg-[#E9EDE5] shadow-[0_8px_20px_rgba(90,100,85,0.08)] active:cursor-grabbing ${
                 isSelected
-                  ? "border-[4px] border-[#9A8068] ring-2 ring-[#9A8068]/20"
-                  : "border-[4px] border-[#B9A895]"
+                  ? "border-[4px] border-[#87977F] ring-2 ring-[#87977F]/20"
+                  : "border-[4px] border-[#B8C1B2]"
               }`}
               style={{
                 left: xPx,
@@ -650,11 +650,11 @@ export default function SeatingCanvas({
                   transform: `rotate(${-rotation}deg)`,
                 }}
               >
-                <p className="font-serif text-sm text-[#554E45]">
+                <p className="font-serif text-sm text-[#41453F]">
                   {object.name}
                 </p>
 
-                <p className="mt-1 text-[8px] text-[#8A8176]">
+                <p className="mt-1 text-[8px] text-[#858A81]">
                   {isRound
                     ? `Ø ${diameterM.toFixed(2)} m`
                     : `${widthM.toFixed(2)} × ${heightM.toFixed(2)} m`}
@@ -667,7 +667,7 @@ export default function SeatingCanvas({
         {tables.length === 0 &&
           seatingObjects.length === 0 && (
             <div className="absolute inset-0 z-0 flex items-center justify-center">
-              <div className="rounded-full border border-[#DDD6C9] bg-[#FCFAF5]/90 px-5 py-2 text-[9px] text-[#77756D]">
+              <div className="rounded-full border border-[#D9DDD5] bg-[#FBFAF7]/95 px-5 py-2 text-[9px] text-[#77756D]">
                 Agrega mesas y organiza los elementos de tu celebración
               </div>
             </div>
@@ -675,12 +675,12 @@ export default function SeatingCanvas({
       </div>
 
       {selectedItem && (
-        <div className="fixed bottom-6 left-1/2 z-40 -translate-x-1/2 rounded-full border border-[#DDD6C9] bg-[#FCFAF5]/95 px-5 py-2 text-[9px] text-[#77756D] shadow-sm">
+        <div className="fixed bottom-6 left-1/2 z-40 -translate-x-1/2 rounded-full border border-[#D9DDD5] bg-[#FBFAF7]/95 px-5 py-2 text-[9px] text-[#77756D] shadow-sm">
           {selectedItem.name} · X {Number(selectedItem.x_m).toFixed(2)} m · Y {Number(selectedItem.y_m).toFixed(2)} m
         </div>
       )}
 
-      <div className="fixed bottom-6 right-[300px] z-40 rounded-full border border-[#DDD6C9] bg-[#FCFAF5]/95 px-5 py-2 text-[9px] text-[#77756D]">
+      <div className="fixed bottom-6 right-[300px] z-40 rounded-full border border-[#D9DDD5] bg-[#FBFAF7]/95 px-5 py-2 text-[9px] text-[#77756D]">
         1 cuadrícula = {gridSize} m
       </div>
     </section>
